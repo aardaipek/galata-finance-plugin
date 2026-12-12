@@ -1,0 +1,36 @@
+{
+  "name": "galata-finance",
+  "owner": {
+    "name": "Galata Finance",
+    "url": "https://galatafinance.com"
+  },
+  "metadata": {
+    "description": "Official Claude Code plugin marketplace for Galata Finance (read-only MCP & skills).",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "galata-finance",
+      "source": "./",
+      "description": "Read-only Claude Code plugin for Galata Finance: portfolio summary, cashflow, watchlist & market filings, and annual goal tracking via Streamable HTTP MCP.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Galata Finance",
+        "url": "https://galatafinance.com"
+      },
+      "homepage": "https://app.galatafinance.com",
+      "repository": "https://github.com/aardaipek/galata-finance-plugin",
+      "license": "MIT",
+      "keywords": [
+        "galata-finance",
+        "finance",
+        "portfolio",
+        "bist",
+        "tefas",
+        "kap",
+        "mcp",
+        "read-only"
+      ]
+    }
+  ]
+}

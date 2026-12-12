@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "galata-finance": {
+      "type": "http",
+      "url": "https://api.galatafinance.com/api/v1/mcp"
+    }
+  }
+}
