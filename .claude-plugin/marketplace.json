@@ -5,15 +5,15 @@
     "url": "https://galatafinance.com"
   },
   "metadata": {
-    "description": "Official Claude Code plugin marketplace for Galata Finance (read-only MCP & skills).",
-    "version": "0.1.0"
+    "description": "Official Claude Code plugin marketplace for Galata Finance (Streamable HTTP MCP & skills).",
+    "version": "0.2.0"
   },
   "plugins": [
     {
       "name": "galata-finance",
       "source": "./",
-      "description": "Read-only Claude Code plugin for Galata Finance: portfolio summary, cashflow, watchlist & market filings, and annual goal tracking via Streamable HTTP MCP.",
-      "version": "0.1.0",
+      "description": "Claude Code plugin for Galata Finance: read-only portfolio/cashflow/watchlist/KAP/goal analysis plus opt-in write & undo tools via Streamable HTTP MCP.",
+      "version": "0.2.0",
       "author": {
         "name": "Galata Finance",
         "url": "https://galatafinance.com"
@@ -29,7 +29,8 @@
         "tefas",
         "kap",
         "mcp",
-        "read-only"
+        "oauth",
+        "write-undo"
       ]
     }
   ]

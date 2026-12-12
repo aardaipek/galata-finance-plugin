@@ -66,12 +66,13 @@ if isinstance(mcp, dict):
         if "headers" in srv:
             fail(".mcp.json must not contain static headers (OAuth 2.1 remote HTTP only)")
 
-# 2. Validate 4 core SKILL.md files
+# 2. Validate 5 core SKILL.md files
 EXPECTED_SKILLS = [
     "portfoy-ozeti",
     "nakit-akisi",
     "piyasa-izleme",
     "hedef-takibi",
+    "islem-yonet",
 ]
 
 ALLOWED_TOOLS = {
@@ -89,9 +90,18 @@ ALLOWED_TOOLS = {
     "get_fund_profile",
     "get_market_filings",
     "get_company_financials",
+    "create_transaction",
+    "update_transaction",
+    "delete_transaction",
+    "add_watchlist_item",
+    "remove_watchlist_item",
+    "create_goal",
+    "update_goal",
+    "list_agent_activity",
+    "undo_agent_action",
 }
 
-tool_re = re.compile(r"\b(?:get|list)_[a-z0-9_]+\b")
+tool_re = re.compile(r"\b(?:get|list|create|update|delete|add|remove|undo)_[a-z0-9_]+\b")
 referenced_tools_skills = set()
 
 for skill_name in EXPECTED_SKILLS:
@@ -135,7 +145,7 @@ for skill_name in EXPECTED_SKILLS:
 
 missing_from_skills = ALLOWED_TOOLS - referenced_tools_skills
 if missing_from_skills:
-    fail(f"Not all 14 MCP tools are covered across skills: missing {sorted(missing_from_skills)}")
+    fail(f"Not all {len(ALLOWED_TOOLS)} MCP tools are covered across skills: missing {sorted(missing_from_skills)}")
 
 # 3. Validate README.md tool references
 readme_path = root / "README.md"
@@ -189,6 +199,6 @@ if errors:
 
 print("OK: .claude-plugin/plugin.json, .claude-plugin/marketplace.json, .mcp.json valid")
 print(f"OK: {len(EXPECTED_SKILLS)} skills validated (frontmatter, SPK boundary, prompt-injection defense)")
-print(f"OK: {len(ALLOWED_TOOLS)}/14 MCP tools verified with zero unknown tool names")
+print(f"OK: {len(ALLOWED_TOOLS)}/{len(ALLOWED_TOOLS)} MCP tools verified with zero unknown tool names")
 print("OK: secret/token scan passed")
 PY
